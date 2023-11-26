@@ -231,7 +231,7 @@ If you intend to enable or disable map objects dynamically (through a quest/dial
 
 **Full example using all tags and attributes.**
 <details>
-<summary>Example map - click to open<summary>
+<summary>Example map - click to open</summary>
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE map SYSTEM "http://mapeditor.org/dtd/1.0/map.dtd">
