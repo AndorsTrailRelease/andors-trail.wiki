@@ -1169,6 +1169,9 @@ Items, like all JSON-based content, is best created and edited using ATCS, but a
 
 
 **Full example using almost all fields.** The "**useEffect**" field dedicated to usable items, and missing in this example, has the same syntax as the "**killEffect**" field dedicated to equipment, as depicted below.
+<details>
+<summary>Example items - click to open</summary>
+
 ```
 {
     "id":"item_id",
@@ -1253,7 +1256,7 @@ Items, like all JSON-based content, is best created and edited using ATCS, but a
 }
 ```
 
-
+</details>
 
 
 
