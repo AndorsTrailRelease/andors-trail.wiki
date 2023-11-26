@@ -855,6 +855,9 @@ To create a selector, simply create a dialogue with no "**message**" field, and 
 The game engine will evaluate the requirements of each reply, one after the other, in the order they are defined in the JSON file. The first reply for which all requirements are fulfilled is selected, and the script goes on to the dialogue indicated by the "nextPhraseID" field of the reply. It is often useful to also have the last reply with no requirements, to be used as the default.
 
 **Full example using all fields.**
+<details>
+<summary>Example dialogue - click to open</summary>
+
 ```
 {
     "id":"dialogue_id",
@@ -1017,7 +1020,7 @@ The game engine will evaluate the requirements of each reply, one after the othe
 }
 ```
 
-
+</details>
 
 
 
