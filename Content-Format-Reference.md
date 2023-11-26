@@ -230,6 +230,8 @@ If you intend to enable or disable map objects dynamically (through a quest/dial
 - When "requireType" is "**hasActorConditions**", the "requireID" property must have a value matching an actor condition ID. The "requireValue" property is unused. The requirement is fulfilled when the player is afflicted by the selected actor condition.
 
 **Full example using all tags and attributes.**
+<details>
+<summary>Example map - click to open<summary>
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE map SYSTEM "http://mapeditor.org/dtd/1.0/map.dtd">
@@ -615,7 +617,7 @@ If you intend to enable or disable map objects dynamically (through a quest/dial
 </map>
 ```
 
-
+</details>
 
 
 ## Worldmaps format.
