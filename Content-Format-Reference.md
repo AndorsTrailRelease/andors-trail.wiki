@@ -203,7 +203,7 @@ If you intend to enable or disable map objects dynamically (through a quest/dial
 **"replace" and "key" areas need the properties of a requirement.**
 
 - A requirement is defined by the following properties:
-  - "**requireType**" with one of the following textual values: "questProgress", "questLatestProgress", "inventoryRemove", "inventoryKeep", "wear", "skillLevel", "killedMonster", "timerElapsed", "usedItem", "spentGold", "consumedBonemeals", "hasActorCondition".
+  - "**requireType**" with one of the following textual values: "questProgress", "questLatestProgress", "inventoryRemove", "inventoryKeep", "wear", "wearRemove", "skillLevel", "killedMonster", "timerElapsed", "usedItem", "spentGold", "consumedBonemeals", "hasActorCondition".
   - "**requireID**" with a textual value. The specifities of this property depends on the selected "requireType", and will be detailed below.
   - "**requireValue**" with a textual value. The specifities of this property depends on the selected "requireType", and will be detailed below.
   - "**requireNegation**" with the value true or false. false being the default, this property can be omitted completely in this case. When the value is true, the required is fulfilled only when it shouldn't be.
@@ -214,7 +214,7 @@ If you intend to enable or disable map objects dynamically (through a quest/dial
 
   - When "requireType" is "**inventoryRemove**", "**inventoryKeep**" or "**usedItems**", the "requireID" property must have a value matching an item ID, and the "requireValue" must have a positive numerical value depicting the quantity of the item. In the case of the "**usedItems**" type, the player must have used at least the selected quantity of the selected item type (quaffed X potions, eat Y apples...). In the case of "**inventoryKeep**" and "**inventoryRemove**", the player must have at least the selected quantity of the selected item in his inventory, the difference is that with the latter, these items will be taken from the player. I'd suggest avoiding doing that outside of a dialogue though, or with proper warning.
 
-  - When "requireType" is "**wear**", the "requireID" property must have a value matching an item ID. "requireValue" is not used. To fulfill this, the player must have the selected item equipped.
+  - When "requireType" is "**wear**" or "**wearRemove", the "requireID" property must have a value matching an item ID. The "requireValue" must have a positive numerical value depicting the quantity of the item. To fulfill this, the player must have the selected item equipped. In the case of "**wearRemove**", these items will be taken from the player.
 
   - When "requireType" is "**skillLevel**", the "requireID" property must have a value matching a skill ID, as found here: [url]https://github.com/Zukero/andors-trail/blob/master/AndorsTrail/src/com/gpl/rpg/AndorsTrail/model/ability/SkillCollection.java[/url]. The "requireValue" property must have a numerical value that indicate the level of the skill that is needed to fulfill the requirement.
 
@@ -546,6 +546,7 @@ If you intend to enable or disable map objects dynamically (through a quest/dial
     <property name="phrase" value="dialogue_id"/>
     <property name="requireId" value="shirt1"/>
     <property name="requireType" value="wear"/>
+    <property name="requireValue" value="1"/>
    </properties>
   </object>
   <object name="key_area_6_id" type="key" x="544" y="416" width="224" height="32">
@@ -813,7 +814,7 @@ A **dialogue** ***can*** have the following fields defined:
   - When "requireType" is "**questProgress**" or "**questLatestProgress**", the "requireID" field must have a value matching a quest ID, and the "value" must have a value matching a quest step ID. In both case, the player must have reached this quest stage in order to fulfill the requirement. The difference between "questProgress" and "latestQuestProgress" is that the latter also requires that no other quest stage with a greater ID must have been reached (numerical comparison between the stage IDs).
 
   - When "requireType" is "**inventoryRemove**", "**inventoryKeep**" or "**usedItems**", the "requireID" field must have a value matching an item ID, and the "value" must have a positive numerical value depicting the quantity of the item. In the case of the "**usedItems**" type, the player must have used at least the selected quantity of the selected item type (quaffed X potions, eat Y apples...). In the case of "**inventoryKeep**" and "**inventoryRemove**", the player must have at least the selected quantity of the selected item in his inventory, the difference is that with the latter, these items will be taken from the player. I'd suggest avoiding doing that outside of a dialogue though, or with proper warning.
-  - When "requireType" is "**wear**", the "requireID" field must have a value matching an item ID. "value" is not used. To fulfill this, the player must have the selected item equipped.
+  - When "requireType" is "**wear**" or "**wearRemove**", the "requireID" field must have a value matching an item ID. The "value" must have a positive numerical value depicting the quantity of the item. To fulfill this, the player must have the selected item equipped.
   - When "requireType" is "**skillLevel**", the "requireID" property must have a value matching a skill ID, as found here: [url]https://github.com/Zukero/andors-trail/blob/master/AndorsTrail/src/com/gpl/rpg/AndorsTrail/model/ability/SkillCollection.java[/url]. The "value" field must have a numerical value that indicate the level of the skill that is needed to fulfill the requirement.
   - When "requireType" is "**killedMonster**", the "requireID" field must have a value matching a NPC ID, and the "value" field must be a numerical value that indicate the number of the given NPC that the player must have killed.
   - When "requireType" is "**timerElapsed**", the "requireID" field must be a textual value matching the ID of a timer started by a dialogue. The "value" must be a numerical value indicating the number of game rounds that must have passed since the timer was last started.
@@ -912,7 +913,8 @@ The game engine will evaluate the requirements of each reply, one after the othe
                 },
                 {
                     "requireType":"wear",
-                    "requireID":"shirt1"
+                    "requireID":"shirt1",
+                    "value":1
                 },
                 {
                     "requireType":"skillLevel",
