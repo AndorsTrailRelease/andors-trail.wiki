@@ -80,6 +80,7 @@ The TMX format is based on XML, with a "map" top-level tag.
 - :!: The "**data**" sub-tag must have the "**encoding**" attribute set to "**base64**" and the "**compression**" attribute set to "**zlib**". The content of the data tag itself should only be edited with Tiled. 
 
 - There must be at least 4 "**layer**" tags, one for each of the following values for the "**name**" attribute: "**Ground**", "**Objects**", "**Above**", and "**Walkable**".
+You may also use the two optional layers "**Base**" or "**Top**". Base, Ground and Objects are displayed under the player + NPCs, Above and Top are displayed over them.
 Supplementary "layer" tags can have any other name, and are used for replace areas (details below). I'll call these "extra graphical layers" in the rest of the document.
 
 - Note that the "**Walkable**" graphical layer is never displayed in-game. Any empty tile in this layer can be walked on by the player, while non-empty ones cannot. By convention, **we always use the top-left sprite from the "map_trail_1" **spritesheet to mark the unwalkable tiles, but technically, any sprite would do.
