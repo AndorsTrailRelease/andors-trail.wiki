@@ -827,7 +827,7 @@ A **dialogue** ***can*** have the following fields defined:
 
 
 - A **reward** ***must*** have the following fields defined:
-  - "rewardType" with one of the following values: "**questProgress**", "**removeQuestProgress**", "**dropList**", "**skillIncrease**", "**actorCondition**", "**actorConditionImmunity**", "**alignmentChange**", "**alignmentSet**", "**giveItem**", "**createTimer**", "**spawnAll**", "**removeSpawnArea**", "**deactivateSpawnArea**", "**activateMapObjectGroup**", "**deactivateMapObjectGroup**", "**changeMapFilter**". Explanation for all rewards type, and associated constraints on the other fields of a reply definition is below.
+  - "rewardType" with one of the following values: "**questProgress**", "**removeQuestProgress**", "**dropList**", "**skillIncrease**", "**actorCondition**", "**actorConditionImmunity**", "**alignmentChange**", "**alignmentSet**", "**giveItem**", "**createTimer**", "**spawnAll**", "**removeSpawnArea**", "**deactivateSpawnArea**", "**activateMapObjectGroup**", "**deactivateMapObjectGroup**", "**changeMapFilter**", "**mapchange**". Explanation for all rewards type, and associated constraints on the other fields of a reply definition is below.
 
   - "rewardID" with a textual value generally matching the ID of a game object. As it depends on the "**rewardType**" selected, see below for details.
 
@@ -951,6 +951,30 @@ The game engine will evaluate the requirements of each reply, one after the othe
                 {
                     "requireType":"hasActorCondition",
                     "requireID":"chaotic_grip"
+                },
+                {
+                    "requireType":"random",
+                    "value":"20"
+                },
+                {
+                    "requireType":"date",
+                    "requireID":"YYYYMMDD",
+                    "value":20241231
+                },
+                {
+                    "requireType":"dateEquals",
+                    "requireID":"MMDD",
+                    "value":1231
+                },
+                {
+                    "requireType":"time",
+                    "requireID":"HHMMSS",
+                    "value":201500
+                },
+                {
+                    "requireType":"timeEquals",
+                    "requireID":"HHMM",
+                    "value":0830
                 }
             ]
         }
@@ -1021,6 +1045,11 @@ The game engine will evaluate the requirements of each reply, one after the othe
         {
             "rewardType":"changeMapFilter",
             "rewardID":"black20",
+            "mapName":"blackwater_mountain0"
+        },
+        {
+            "rewardType":"mapchange",
+            "rewardID":"north",
             "mapName":"blackwater_mountain0"
         }
     ]
