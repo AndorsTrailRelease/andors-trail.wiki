@@ -1366,6 +1366,7 @@ NPCs, like all JSON-based content, is best created and edited using ATCS, but a 
   - "**blockChance**" with a numerical integer value. This is the BC for this type of NPC. The default value is 0.
   - "**damageResistance**" with a numerical integer value. This is the DR for this type of NPC. The default value is 0.
   - "**hitEffect**" with an object value, as defined in the **hit effect** definition below. This defines the effect that are triggered when the NPC successfully hits the player.
+  - "**horizontalFlipChance**" with a numerical integer value. This is the percent value of the chance that the sprite is displayed horizontally flipped. The default value is 0 (never), 100 means always.
 
 
 - A **hit effect** ***can*** have the following fields defined:
