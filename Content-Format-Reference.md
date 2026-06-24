@@ -21,6 +21,7 @@ You'll have to know a little bit about the XML and JSON formats for this to make
 **[Droplists](#Droplists-format)**  
 **[Items](#Items-format)**  
 **[Item categories](#Item-categories-format)**  
+**[Item filters](#Item-filters-format)**  
 **[NPCs](#NPCs-format)**  
 **[Quests](#Quests-format)**  
 
@@ -1331,6 +1332,85 @@ Item categories, like all JSON-based content, is best created and edited using A
 ```
 
 
+## Item filters format.
+
+[](https://github.com/AndorsTrailRelease/andors-trail/wiki/Content-Format-Reference#item-filters-format)
+
+Item filters are defined in JSON format. Files containing item 
+filters should be named itemfilters_<name>.json, and placed 
+under res/raw/ in the game source folder. The <name> can be 
+anything composed of lower case letters, digits, and underscores.
+
+A single file can hold any number of item filters, as a list. Even
+ if only one item filter is defined in a file, it must be contained 
+within a list.
+Item filters, like all JSON-based content, is best created and edited
+ using ATCS, but a text editor can be used for simple fixes (typos...) 
+or by masochists.
+
+- An **item filter** ***must*** have the following fields defined:
+  
+  - "**id**" with any textual value. I recommend using only
+     lower case letters, digits, and underscores. This will be the technical
+     identifier (ID) for this item filter. Any other game element that 
+    reference an item filterdo so by using the ID.
+  - "**include**" with a list (array) of strings representing existing item ID's that should be included in the filter. 
+
+**Full example using all fields.**
+
+```
+{
+    "id":"item_filter_id",
+    "include":[
+        "item1",
+        "item2"
+    ]
+}
+```
+
+**Usage in content creation**
+
+Currently, you can use item filters in the following places:
+
+- Dialog requirements:
+  
+  - inventoryKeep
+  
+  - inventoryRemove
+  
+  - wear
+  
+  - wearRemove
+  
+  - usedItem
+
+- Dialog rewards:
+  
+  - giveItem
+
+- Droplists (for both item drops and npc shops)
+
+To use an item filter instead of a single item, use the item filter ID with a prefix (#) instead of the item ID.
+
+**Example usage in droplist**
+
+```
+{
+    "id":"droplist_with_item_filter",
+    "items":[
+        {
+            "itemID":"#any_meat",
+            "chance":"100",
+            "quantity":{
+                "min":1,
+                "max":1
+            }
+        }
+    ]
+}
+```
+
+In this example, the droplist will grant one piece of any meat defined in the item filter <any_meat> randomly.
 
 
 
